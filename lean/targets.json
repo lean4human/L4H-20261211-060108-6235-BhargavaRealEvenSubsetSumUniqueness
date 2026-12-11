@@ -24,6 +24,30 @@
           "value": "判定正偶维中具有完整基数的任意可实现实数条目集能否唯一恢复实数参数集合，推广 Bhargava 对连续整数条目集的唯一性分析。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty subset is included and sums to zero. Dimension two is the smallest admitted dimension. Proposition Nineteen treats dimension zero, where distinct singletons yield the same sole sum.",
+        "correspondence": {
+          "conclusion": "Whenever the two unshifted sets of sums coincide, the two real parameter sets must coincide. A collision supplies a counterexample to this implication.",
+          "correspondence": "Lean forms the finite image of the even part of the powerset under real summation. Its full image size is equivalent to distinctness because the finite domain has that same size.",
+          "definitions": "The sum set consists of the sums of all subsets of even cardinality, with the empty subset contributing zero.",
+          "hypotheses": "The dimension is positive and even. Both inputs are finite real sets with one more element than the dimension, and the even subset sums of each input are pairwise distinct.",
+          "reviewer": "site-review-hylkqNcHpWxEqhKDeY3jPhwXYVTeHgUbfTNvmwk1Z_Y",
+          "scope": "This is the even real recovery question prompted by Example Twenty-five. The same list separately asks about prescribed entry orbit classification and odd dimensional recovery.",
+          "source_statement": "In the even part of the third question on printed page twenty-nine, Bhargava asks whether two sets of real parameters can have the same full set of even subset sums."
+        },
+        "dependencies": "The target uses Mathlib finite sets, powersets, parity, images and real sums. The clause correspondence uses a parity pairing of subsets and injectivity of a finite map with full image size.",
+        "domains": "The dimension is a natural number and the two parameter collections and sum collections are finite sets over the reals.",
+        "evidence": {
+          "audit_sha256": "532fd80ea8ee91d9a02631329a91f6678326342aac4269209ea32f38ca443368",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44445dd2c54087cda40722824a04fa4b28b2d743793db916cf2b3f9577d1d445"
+        },
+        "nonvacuity": "In dimension two the parameters zero, one and two yield four distinct even subset sums. Choosing that set for both inputs satisfies all the antecedents.",
+        "preparer": "site-publication-8be498127e592015021a6bca0e5bad742dab9972",
+        "reviewer": "site-review-hylkqNcHpWxEqhKDeY3jPhwXYVTeHgUbfTNvmwk1Z_Y",
+        "source_sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2",
+        "target_digest": "7f83808deef86ae335c256aae9ecdda68748d42c1106c94b64c6300b8b2919ab"
+      },
       "source": {
         "authors": [
           "Manjul Bhargava"
@@ -34,7 +58,7 @@
         "revision": "8be498127e592015021a6bca0e5bad742dab9972",
         "sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f83808deef86ae335c256aae9ecdda68748d42c1106c94b64c6300b8b2919ab"
     }
   }
