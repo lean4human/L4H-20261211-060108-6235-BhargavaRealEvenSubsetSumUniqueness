@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Proposition Nineteen explains that at dimension zero every singleton gives the sole sum zero, which settles the degenerate collision case.",
+      "clause": "dimension",
+      "conclusion": "The uniqueness conclusion is required in every admitted dimension whenever the other premises hold.",
+      "definitions": "The natural dimension is positive and even precisely when it is at least two and even.",
+      "dependencies": "The parity and lower bound use natural number predicates and arithmetic supplied by Mathlib.",
+      "hypotheses": "The lower bound and parity are two premises of the implication, so odd dimensions fall outside this question.",
+      "nonvacuity": "Dimension two is admitted, and the set containing zero, one and two has four distinct even subset sums.",
+      "quantifiers": "The proposition universally quantifies the natural dimension and both finite real parameter sets before imposing the hypotheses.",
+      "scope_and_credit": "This dimension range is the unresolved even part of Bhargava’s third question on printed page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two each input has three elements. Repeated parameter labels are excluded by the set domain.",
+      "clause": "parameter-sets",
+      "conclusion": "Equality of the parameter sets identifies their elements irrespective of the ordering of the parameters.",
+      "definitions": "A finite set of real numbers contains each element once and carries no ordering of the parameters.",
+      "dependencies": "Mathlib finite sets supply the cardinality and set equality used for both parameter sets.",
+      "hypotheses": "Each parameter set has exactly one more member than the common dimension, as in the collision question.",
+      "nonvacuity": "The real numbers zero, one and two form a parameter set of the required size in dimension two.",
+      "quantifiers": "The two finite sets of real parameters are universally quantified independently at the same dimension.",
+      "scope_and_credit": "Bhargava explicitly asks about two sets of the stated size over the reals on printed page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter includes the empty subset, whose sum is zero under the finite sum operation.",
+      "clause": "even-subset-sum-image",
+      "conclusion": "This definition supplies the two sum sets whose equality precedes equality of the underlying real parameter sets.",
+      "definitions": "Filtering the powerset by cardinality parity and taking the image under real summation yields exactly the set of even subset sums.",
+      "dependencies": "The definition uses Mathlib powersets, finite set filtering and images, and finite summation in the reals.",
+      "hypotheses": "The subset condition is supplied by the powerset and the parity condition by the filter. When the definition is used in the target, separate hypotheses impose the input and image sizes.",
+      "nonvacuity": "For the set containing zero, one and two, the empty subset and the three pairs give zero, one, two and three.",
+      "quantifiers": "The definition takes any finite real set and ranges over every subset of that set with even cardinality.",
+      "scope_and_credit": "Bhargava describes these same even subset sums in Section Three and compares them before translation in Example Twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes zero among the distinct sums, so every nonempty even subset must have nonzero sum.",
+      "clause": "distinct-sums",
+      "conclusion": "The implication compares full sets of entries. The equality of the sum sets is a separate premise.",
+      "definitions": "The even subsets number two to the power of the dimension, since toggling a fixed parameter pairs the even and odd halves of the powerset.",
+      "dependencies": "The correspondence uses the finite image cardinality and the parity pairing for a nonempty parameter set.",
+      "hypotheses": "Each image has that full size exactly when summation is injective on the finite collection of even subsets.",
+      "nonvacuity": "In dimension two the empty subset and three pairs of the set containing zero, one and two have distinct sums.",
+      "quantifiers": "The full image cardinality is required separately for each of the two universally quantified inputs.",
+      "scope_and_credit": "The achievable full entry size is explicit in the setting of Bhargava’s concluding list and in the consecutive integer case preceding Lemma Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both raw sets contain zero from their empty subsets, and zero need not be their least element.",
+      "clause": "common-unshifted-entries",
+      "conclusion": "Uniqueness recovers the parameter set from the common normalized entries whenever the other premises hold.",
+      "definitions": "The entry set here is the image of the even subset sums at zero offset. Any same translation on both sides preserves equality.",
+      "dependencies": "This interpretation uses ordinary equality of finite real sets. Cancellation of a common translation follows from injectivity of adding a real constant.",
+      "hypotheses": "Equality is tested on the raw sum images. These are the sets compared in Example Twenty-five before its shared translation.",
+      "nonvacuity": "The complete raw set containing zero, one, two and three is realized by the parameters zero, one and two.",
+      "quantifiers": "The common sum set arises from each finite parameter set in the same dimension, so no separate entry set variable is needed.",
+      "scope_and_credit": "Bhargava’s third item asks whether Example Twenty-five can occur over the reals. The separate orbit questions allow a different object and equivalence relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero dimensional collision is already settled by Proposition Nineteen and the characteristic seventeen example is outside the real domain.",
+      "clause": "uniqueness-direction",
+      "conclusion": "The target asks for equality of the input sets. Its negation asserts the existence of a pair meeting the premises whose input sets differ.",
+      "definitions": "A collision is equality of the two full even subset sum sets for two different parameter sets.",
+      "dependencies": "The implication uses ordinary finite set equality and no theorem about general real recovery is invoked in the target.",
+      "hypotheses": "The dimension, parameter sizes, both full image cardinalities and sum image equality are all antecedents.",
+      "nonvacuity": "Equal choices of the parameters zero, one and two satisfy all antecedents in dimension two, leaving the question of different inputs meaningful.",
+      "quantifiers": "The implication ranges over every allowed positive even dimension and every pair of finite real parameter sets of the required size.",
+      "scope_and_credit": "Bhargava phrases the same even question as the analogue of Lemma Sixteen and as the possible existence of a real collision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44445dd2c54087cda40722824a04fa4b28b2d743793db916cf2b3f9577d1d445",
+  "repository": "lean4human/L4H-20261211-060108-6235-BhargavaRealEvenSubsetSumUniqueness",
+  "reviewer_operation": "site-review-hylkqNcHpWxEqhKDeY3jPhwXYVTeHgUbfTNvmwk1Z_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bhargava’s third question on printed page twenty-nine explicitly asks if the even sized subset sum collision of Example Twenty-five can occur over the reals. The audit accounts for both input sets, their common positive even dimension, the parity and sum definition, the full entry size, and the equality of the unshifted images. The full size is the achievable entry size in the concluding list and the example. The resulting universal uniqueness assertion is the negation of collision existence. Proposition Nineteen already settles dimension zero, and the separate reference to Lemma Seventeen gives the odd dimensional question.",
+  "source_digest": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2",
+  "target_id": "proposition"
+}
