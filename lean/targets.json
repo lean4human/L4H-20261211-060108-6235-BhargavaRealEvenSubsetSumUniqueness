@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060108-6235-BhargavaRealEvenSubsetSumUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\geq 2$ be an even integer and let $B,D\\subseteq\\mathbb R$ be finite sets with $|B|=|D|=n+1$. For any finite set $X\\subseteq\\mathbb R$, define\n$$\\mathcal E(X)=\\left\\{\\sum_{x\\in T}x:T\\subseteq X,\\ |T|\\text{ is even}\\right\\},$$\nwhere the empty subset contributes the sum zero. Assume that the even-sized subset sums of each set are pairwise distinct, so that $|\\mathcal E(B)|=|\\mathcal E(D)|=2^n$.\n\nDoes the following uniqueness assertion hold for every such choice of $n,B,D$?\n$$\\mathcal E(B)=\\mathcal E(D)\\ \\Longrightarrow\\ B=D.$$\nEquivalently, can two different sets satisfying these hypotheses have exactly the same set of even-sized subset sums?",
+          "title": "Bhargava’s question on recovering real sets from even subset sums",
+          "value": "Determines whether arbitrary achievable real entry sets of full size uniquely recover the underlying set of real parameters in positive even dimensions, extending the consecutive-integer case of Bhargava’s uniqueness analysis."
+        },
+        "zh": {
+          "statement": "设 $n\\geq 2$ 为偶整数，$B,D\\subseteq\\mathbb R$ 为有限集合，满足 $|B|=|D|=n+1$。对任意有限集合 $X\\subseteq\\mathbb R$，定义\n$$\\mathcal E(X)=\\left\\{\\sum_{x\\in T}x:T\\subseteq X,\\ |T|\\equiv 0\\pmod 2\\right\\},$$\n其中空集的和为零。假定每个集合的所有偶数基数子集的和两两不同，因此 $|\\mathcal E(B)|=|\\mathcal E(D)|=2^n$。\n\n对于满足上述条件的任意 $n,B,D$，下述唯一性断言是否成立？\n$$\\mathcal E(B)=\\mathcal E(D)\\ \\Longrightarrow\\ B=D.$$\n等价地，两个满足这些条件的不同集合能否具有完全相同的偶数基数子集和集合？",
+          "title": "Bhargava 关于由偶数基数子集和恢复实数集合的问题",
+          "value": "判定正偶维中具有完整基数的任意可实现实数条目集能否唯一恢复实数参数集合，推广 Bhargava 对连续整数条目集的唯一性分析。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manjul Bhargava"
+        ],
+        "locator": "Section Six, subsection two, printed page twenty-nine, third question in the concluding list, even-dimensional part.",
+        "path": "README.md",
+        "prior_credit": "Manjul Bhargava poses the real even-dimensional collision question in the third item of the concluding list in Section Six, subsection two. His Lemma Sixteen and Proposition Nineteen establish the relevant consecutive-integer uniqueness in positive even dimensions, and Example Twenty-five exhibits a collision in characteristic seventeen. The zero-dimensional case is treated separately by Proposition Nineteen.",
+        "revision": "8be498127e592015021a6bca0e5bad742dab9972",
+        "sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2"
+      },
+      "state": "preparing",
+      "target_digest": "7f83808deef86ae335c256aae9ecdda68748d42c1106c94b64c6300b8b2919ab"
+    }
+  }
 }
