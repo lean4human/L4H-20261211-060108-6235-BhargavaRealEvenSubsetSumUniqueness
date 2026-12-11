@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 2$ be an even integer",
+      "id": "dimension",
+      "lean_fragment": "∀ (n : ℕ) (B D : Finset ℝ),\n      2 ≤ n → Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $B,D\\subseteq\\mathbb R$ be finite sets with $|B|=|D|=n+1$.",
+      "id": "parameter-sets",
+      "lean_fragment": "B.card = n + 1 → D.card = n + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any finite set $X\\subseteq\\mathbb R$, define\n$$\\mathcal E(X)=\\left\\{\\sum_{x\\in T}x:T\\subseteq X,\\ |T|\\text{ is even}\\right\\},$$\nwhere the empty subset contributes the sum zero.",
+      "id": "even-subset-sum-image",
+      "lean_fragment": "let evenSums : Finset ℝ → Finset ℝ :=\n    fun B => (B.powerset.filter (fun T => Even T.card)).image\n      (fun T => T.sum (fun b => b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that the even-sized subset sums of each set are pairwise distinct, so that $|\\mathcal E(B)|=|\\mathcal E(D)|=2^n$.",
+      "id": "distinct-sums",
+      "lean_fragment": "(evenSums B).card = 2 ^ n →\n      (evenSums D).card = 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common entry set is the unshifted set of even-sized subset sums, as in Example Twenty-five before the common translation.",
+      "id": "common-unshifted-entries",
+      "lean_fragment": "evenSums B = evenSums D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following uniqueness assertion hold for every such choice of $n,B,D$?\n$$\\mathcal E(B)=\\mathcal E(D)\\ \\Longrightarrow\\ B=D.$$\nEquivalently, can two different sets satisfying these hypotheses have exactly the same set of even-sized subset sums?",
+      "id": "uniqueness-direction",
+      "lean_fragment": "evenSums B = evenSums D → B = D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8be498127e592015021a6bca0e5bad742dab9972",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the even dimensional recovery question for two finite sets of real parameters. It compares the sets of even sized subset sums when all those sums are distinct for each input.",
+      "credit": "Manjul Bhargava posed this question in the third item of the concluding list in Section Six, subsection two. His Lemma Sixteen and Proposition Nineteen cover the consecutive integer case in positive even dimensions, and Example Twenty-five gives the collision in characteristic seventeen.",
+      "motivation": "Bhargava proved uniqueness for consecutive integer entries in positive even dimensions and exhibited a collision in characteristic seventeen. He asked whether arbitrary full real entry sets can yield the same kind of collision.",
+      "statement": "Let $n\\geq 2$ be an even integer and let $B,D\\subseteq\\mathbb R$ be finite sets with $|B|=|D|=n+1$. For any finite set $X\\subseteq\\mathbb R$, define\n$$\\mathcal E(X)=\\left\\{\\sum_{x\\in T}x:T\\subseteq X,\\ |T|\\text{ is even}\\right\\},$$\nwhere the empty subset contributes the sum zero. Assume that the even-sized subset sums of each set are pairwise distinct, so that $|\\mathcal E(B)|=|\\mathcal E(D)|=2^n$.\n\nDoes the following uniqueness assertion hold for every such choice of $n,B,D$?\n$$\\mathcal E(B)=\\mathcal E(D)\\ \\Longrightarrow\\ B=D.$$\nEquivalently, can two different sets satisfying these hypotheses have exactly the same set of even-sized subset sums?",
+      "title": "Bhargava’s question on recovering real sets from even subset sums"
+    },
+    "zh": {
+      "contribution": "冻结目标将正偶维恢复问题写成两个有限实数集合之间的唯一性命题。每个集合的偶数基数子集和各自两两不同，在此条件下比较两组和构成的集合。",
+      "credit": "Manjul Bhargava 在第六节第二小节末尾第三项提出该问题。引理十六与命题十九处理正偶维的连续整数情形，例二十五给出特征十七中的碰撞。",
+      "motivation": "Bhargava 证明了正偶维连续整数条目集的唯一性，并给出了特征十七中的碰撞。他进一步追问在具有完整基数的任意可实现实数条目集上会不会发生同类碰撞。",
+      "statement": "设 $n\\geq 2$ 为偶整数，$B,D\\subseteq\\mathbb R$ 为有限集合，满足 $|B|=|D|=n+1$。对任意有限集合 $X\\subseteq\\mathbb R$，定义\n$$\\mathcal E(X)=\\left\\{\\sum_{x\\in T}x:T\\subseteq X,\\ |T|\\equiv 0\\pmod 2\\right\\},$$\n其中空集的和为零。假定每个集合的所有偶数基数子集的和两两不同，因此 $|\\mathcal E(B)|=|\\mathcal E(D)|=2^n$。\n\n对于满足上述条件的任意 $n,B,D$，下述唯一性断言是否成立？\n$$\\mathcal E(B)=\\mathcal E(D)\\ \\Longrightarrow\\ B=D.$$\n等价地，两个满足这些条件的不同集合能否具有完全相同的偶数基数子集和集合？",
+      "title": "Bhargava 关于由偶数基数子集和恢复实数集合的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-060108-6235-BhargavaRealEvenSubsetSumUniqueness",
+  "review_scope": {
+    "boundary_cases": "The empty subset is included and sums to zero. Dimension two is the smallest admitted dimension. Proposition Nineteen treats dimension zero, where distinct singletons yield the same sole sum.",
+    "correspondence": {
+      "conclusion": "Whenever the two unshifted sets of sums coincide, the two real parameter sets must coincide. A collision supplies a counterexample to this implication.",
+      "correspondence": "Lean forms the finite image of the even part of the powerset under real summation. Its full image size is equivalent to distinctness because the finite domain has that same size.",
+      "definitions": "The sum set consists of the sums of all subsets of even cardinality, with the empty subset contributing zero.",
+      "hypotheses": "The dimension is positive and even. Both inputs are finite real sets with one more element than the dimension, and the even subset sums of each input are pairwise distinct.",
+      "reviewer": "site-review-hylkqNcHpWxEqhKDeY3jPhwXYVTeHgUbfTNvmwk1Z_Y",
+      "scope": "This is the even real recovery question prompted by Example Twenty-five. The same list separately asks about prescribed entry orbit classification and odd dimensional recovery.",
+      "source_statement": "In the even part of the third question on printed page twenty-nine, Bhargava asks whether two sets of real parameters can have the same full set of even subset sums."
+    },
+    "dependencies": "The target uses Mathlib finite sets, powersets, parity, images and real sums. The clause correspondence uses a parity pairing of subsets and injectivity of a finite map with full image size.",
+    "domains": "The dimension is a natural number and the two parameter collections and sum collections are finite sets over the reals.",
+    "nonvacuity": "In dimension two the parameters zero, one and two yield four distinct even subset sums. Choosing that set for both inputs satisfies all the antecedents.",
+    "preparer": "site-publication-8be498127e592015021a6bca0e5bad742dab9972",
+    "reviewer": "site-review-hylkqNcHpWxEqhKDeY3jPhwXYVTeHgUbfTNvmwk1Z_Y",
+    "source_sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2",
+    "target_digest": "7f83808deef86ae335c256aae9ecdda68748d42c1106c94b64c6300b8b2919ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manjul Bhargava"
+    ],
+    "locator": "Section Six, subsection two, printed page twenty-nine, third question in the concluding list, even-dimensional part.",
+    "path": "README.md",
+    "prior_credit": "Manjul Bhargava poses the real even-dimensional collision question in the third item of the concluding list in Section Six, subsection two. His Lemma Sixteen and Proposition Nineteen establish the relevant consecutive-integer uniqueness in positive even dimensions, and Example Twenty-five exhibits a collision in characteristic seventeen. The zero-dimensional case is treated separately by Proposition Nineteen.",
+    "revision": "8be498127e592015021a6bca0e5bad742dab9972",
+    "sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2"
+  },
+  "source_digest": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2",
+  "sources": {
+    "README.md": {
+      "sha256": "f8b1ce130cb4f2d482ce909aa496d242160e375ac8eb0d12d5493fe7c0e374c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let evenSums : Finset ℝ → Finset ℝ :=\n    fun B => (B.powerset.filter (fun T => Even T.card)).image\n      (fun T => T.sum (fun b => b))\n  exact\n    ∀ (n : ℕ) (B D : Finset ℝ),\n      2 ≤ n → Even n →\n      B.card = n + 1 → D.card = n + 1 →\n      (evenSums B).card = 2 ^ n →\n      (evenSums D).card = 2 ^ n →\n      evenSums B = evenSums D → B = D\n",
+    "state": "preparing",
+    "target_digest": "7f83808deef86ae335c256aae9ecdda68748d42c1106c94b64c6300b8b2919ab"
+  },
+  "target_id": "proposition"
+}
